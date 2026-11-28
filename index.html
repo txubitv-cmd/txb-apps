@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TXB Digital · Apps</title>
+<meta name="description" content="El reproductor multimedia para el mejor contenido streaming. Descarga la aplicación para instalarla directamente en tu dispositivo.">
+<style>
+  :root{
+    --bg:#0b0d12; --card:#151924; --line:#252b3a;
+    --text:#f2f4f8; --muted:#9aa3b5; --accent:#e63946; --accent2:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(ellipse at top,#1c2233 0%,var(--bg) 60%);
+    color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+  }
+  header{padding:20px 24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+  .logo{width:44px;height:44px;border-radius:12px;object-fit:cover;
+    background:linear-gradient(135deg,var(--accent),#8b1e3f);display:grid;place-items:center;
+    font-weight:900;font-size:15px;letter-spacing:.5px}
+  .brand span{font-weight:800;font-size:18px;letter-spacing:1px}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:40px 20px 60px}
+  h1{font-size:clamp(28px,6vw,48px);line-height:1.15;max-width:720px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  p.sub{color:var(--muted);font-size:clamp(16px,2.5vw,19px);margin-top:16px;max-width:560px}
+  .downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;width:100%;max-width:720px;margin-top:44px}
+  .dl{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;
+    text-align:left;transition:transform .15s,border-color .15s,background .15s}
+  .dl:hover{transform:translateY(-3px);border-color:var(--accent);background:#1b2030}
+  .dl svg{width:34px;height:34px;flex-shrink:0;fill:var(--text)}
+  .dl small{display:block;color:var(--muted);font-size:12px}
+  .dl strong{font-size:17px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <!-- Sustituir por: <img class="logo" src="logo.jpg" alt="TXB Digital"> -->
+    <div class="logo">TXB</div>
+    <span>TXB DIGITAL</span>
+  </a>
+</header>
+
+<main>
+  <h1>El reproductor multimedia para el <em>mejor contenido streaming</em></h1>
+  <p class="sub">Descarga la aplicación para instalarla directamente en tu dispositivo.</p>
+
+  <div class="downloads">
+    <a class="dl" href="descargas/TXBDigital.apk" download>
+      <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+      <div><small>Descargar para</small><strong>Android</strong></div>
+    </a>
+    <a class="dl" href="descargas/TXBDigital-Setup.exe" download>
+      <svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg>
+      <div><small>Descargar para</small><strong>Windows</strong></div>
+    </a>
+    <a class="dl" href="descargas/TXBDigital.ipa">
+      <svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+      <div><small>Descargar para</small><strong>iOS</strong></div>
+    </a>
+  </div>
+</main>
+
+<footer>© 2026 TXB Digital</footer>
+</body>
+</html>
