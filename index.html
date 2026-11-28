@@ -12,54 +12,73 @@
 <meta property="og:image" content="logo.jpg">
 <style>
   :root{
-    --bg:#050309; --card:#120c1f; --line:#2a1f45;
-    --text:#f4f1fb; --muted:#a79cc0; --accent:#8b3dff; --accent2:#c08bff;
+    --bg:#050309; --card:#130d22; --line:#2b2047;
+    --text:#f4f1fb; --muted:#a79cc0; --accent:#8b3dff; --accent2:#b77bff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(ellipse at 50% 20%,#1d0f3a 0%,var(--bg) 65%);
-    color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+    background:
+      radial-gradient(ellipse at 50% 0%,#24104a 0%,transparent 60%),
+      linear-gradient(rgba(139,61,255,.05) 1px,transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg,rgba(139,61,255,.05) 1px,transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color:var(--text);min-height:100vh;
   }
-  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:32px 20px 48px}
-  .logo{width:min(320px,75vw);height:auto;border-radius:24px;
-    box-shadow:0 0 60px rgba(139,61,255,.35)}
-  h1{font-size:clamp(24px,5.5vw,40px);line-height:1.2;max-width:680px;font-weight:800;margin-top:32px}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  p.sub{color:var(--muted);font-size:clamp(15px,2.5vw,18px);margin-top:14px;max-width:540px}
-  .downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:16px;width:100%;max-width:620px;margin-top:36px}
-  .dl{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:16px;
-    background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;
-    text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
-  .dl:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 24px rgba(139,61,255,.3)}
-  .dl svg{width:34px;height:34px;flex-shrink:0;fill:#3ddc84}
-  .dl small{display:block;color:var(--muted);font-size:12px}
-  .dl strong{font-size:28px;font-weight:900;letter-spacing:1.5px;display:block;line-height:1.15}
-  .dl .size{color:var(--muted);font-size:12px;margin-top:2px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 40px}
+  header{text-align:center}
+  .logo{width:min(200px,55vw);height:auto;border-radius:22px;box-shadow:0 0 50px rgba(139,61,255,.35)}
+  .intro{color:var(--muted);font-size:17px;line-height:1.5;margin:24px 2px 26px;text-align:left}
+  .intro strong{color:var(--text);font-weight:700}
+
+  .app{display:flex;border-radius:22px;overflow:hidden;background:var(--card);
+    border:1px solid var(--line);margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .app .pic{flex:0 0 42%;background:#000;padding:10px;display:flex}
+  .app .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
+  .app .info{flex:1;padding:18px 18px 18px 20px;display:flex;flex-direction:column;min-width:0}
+  .app h2{font-size:26px;font-weight:900;letter-spacing:1px;line-height:1.1}
+  .app .plat{color:var(--accent2);font-size:14px;font-weight:600;letter-spacing:.8px;margin-top:6px}
+  .app .meta{color:var(--muted);font-size:14px;margin-top:6px}
+  .app .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;color:#fff;
+    font-weight:700;font-size:17px;padding:14px 10px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),#5b1fd1);
+    box-shadow:0 6px 18px rgba(139,61,255,.35);transition:transform .15s,filter .15s}
+  .app .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .app .spacer{height:16px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 0}
+  @media (max-width:380px){ .app h2{font-size:22px} .app .info{padding:14px} }
 </style>
 </head>
 <body>
-<main>
-  <img class="logo" src="logo.jpg" alt="TXB Digital">
-  <h1>El reproductor multimedia para el <em>mejor contenido streaming</em></h1>
-  <p class="sub">Descarga la aplicación para instalarla directamente en tu dispositivo Android.</p>
+<div class="wrap">
+  <header><img class="logo" src="logo.jpg" alt="TXB Digital"></header>
 
-  <div class="downloads">
-    <a class="dl" href="descargas/TXB-Digital-Ibo.apk" download>
-      <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
-      <div><small>TXB Digital · Android</small><strong>IBO</strong><div class="size">APK · 27 MB</div></div>
-    </a>
-    <a class="dl" href="descargas/TXB-Digital-Youtivi.apk" download>
-      <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
-      <div><small>TXB Digital · Android</small><strong>YOUTIVI</strong><div class="size">APK · 57 MB</div></div>
-    </a>
-  </div>
-</main>
+  <p class="intro"><strong>El reproductor multimedia para el mejor contenido streaming.</strong><br>
+  Descarga la aplicación para instalarla directamente en tu dispositivo.</p>
 
-<footer>© 2026 TXB Digital</footer>
+  <article class="app">
+    <div class="pic"><img src="icono-ibo.jpg" alt="TXB Digital IBO"></div>
+    <div class="info">
+      <h2>IBO</h2>
+      <div class="plat">ANDROID</div>
+      <div class="meta">v4.3 · 27 MB</div>
+      <div class="spacer"></div>
+      <a class="btn" href="descargas/TXB-Digital-Ibo.apk" download>Descargar</a>
+    </div>
+  </article>
+
+  <article class="app">
+    <div class="pic"><img src="icono-youtivi.jpg" alt="TXB Digital YOUTIVI"></div>
+    <div class="info">
+      <h2>YOUTIVI</h2>
+      <div class="plat">ANDROID</div>
+      <div class="meta">v1.20 · 57 MB</div>
+      <div class="spacer"></div>
+      <a class="btn" href="descargas/TXB-Digital-Youtivi.apk" download>Descargar</a>
+    </div>
+  </article>
+
+  <footer>© 2026 TXB Digital</footer>
+</div>
 </body>
 </html>
