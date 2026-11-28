@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07040e">
 <title>TXB Digital · Apps</title>
 <meta name="description" content="El reproductor multimedia para el mejor contenido streaming. Descarga la aplicación para instalarla directamente en tu dispositivo.">
 <link rel="icon" href="icono.png">
@@ -12,135 +13,163 @@
 <meta property="og:image" content="logo.jpg">
 <style>
   :root{
-    --bg:#050309; --card:#130d22; --line:#2b2047;
-    --text:#f4f1fb; --muted:#a79cc0; --accent:#8b3dff; --accent2:#b77bff;
+    --bg:#07040e; --card:rgba(24,16,44,.72); --line:rgba(160,120,255,.16);
+    --text:#f5f2fc; --muted:#a59bbd; --accent:#8b3dff; --accent2:#c39bff;
+    --and:#3ddc84; --ios:#ffffff; --win:#4cc2ff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:
-      radial-gradient(ellipse at 50% 0%,#24104a 0%,transparent 60%),
-      linear-gradient(rgba(139,61,255,.05) 1px,transparent 1px) 0 0/40px 40px,
-      linear-gradient(90deg,rgba(139,61,255,.05) 1px,transparent 1px) 0 0/40px 40px,
-      var(--bg);
-    color:var(--text);min-height:100vh;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 40px}
-  header{text-align:center}
-  .logo{width:min(200px,55vw);height:auto;border-radius:22px;box-shadow:0 0 50px rgba(139,61,255,.35)}
-  .intro{color:var(--muted);font-size:17px;line-height:1.5;margin:24px 2px 26px;text-align:left}
-  .intro strong{color:var(--text);font-weight:700}
-
-  .app{display:flex;border-radius:22px;overflow:hidden;background:var(--card);
-    border:1px solid var(--line);margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .app .pic{flex:0 0 42%;background:#000;padding:10px;display:flex}
-  .app .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
-  .app .info{flex:1;padding:18px 18px 18px 20px;display:flex;flex-direction:column;min-width:0}
-  .app h2{font-size:26px;font-weight:900;letter-spacing:1px;line-height:1.1}
-  .app .plat{color:var(--accent2);font-size:14px;font-weight:600;letter-spacing:.8px;margin-top:6px}
-  .app .meta{color:var(--muted);font-size:14px;margin-top:6px}
-  .app .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;color:#fff;
-    font-weight:700;font-size:17px;padding:14px 10px;border-radius:14px;
-    background:linear-gradient(135deg,var(--accent),#5b1fd1);
-    box-shadow:0 6px 18px rgba(139,61,255,.35);transition:transform .15s,filter .15s}
-  .app .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-  .app .spacer{height:16px}
   html{scroll-behavior:smooth}
-  .plat-sec{margin-top:30px;scroll-margin-top:16px}
-  .platnav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}
-  .pn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:16px;
-    background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;
-    font-weight:800;font-size:15px;transition:transform .15s,border-color .15s}
-  .pn:hover{transform:translateY(-2px);border-color:var(--accent)}
-  .pn svg{width:34px;height:34px}
-  .pn.and svg{fill:#3ddc84} .pn.ios svg{fill:#fff} .pn.win svg{fill:#4cc2ff}
-  .sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:0 4px 14px;letter-spacing:.5px}
-  .sec-title svg{width:26px;height:26px;flex-shrink:0}
-  .sec-title.and svg{fill:#3ddc84} .sec-title.ios svg{fill:#fff} .sec-title.win svg{fill:#4cc2ff}
-  .sec-title::after{content:"";flex:1;height:1px;background:var(--line);margin-left:6px}
-  .app .tile{width:100%;aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:10px;
-    background:radial-gradient(circle at 50% 35%,#3a2370 0%,#120a24 75%)}
-  .app .tile svg{width:46%;fill:#fff}
-  .app .tile span{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:1px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 0}
-  @media (max-width:380px){ .app h2{font-size:22px} .app .info{padding:14px} }
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+    background:var(--bg);min-height:100vh;overflow-x:hidden}
+  /* fondo: brillos morados + rejilla suave */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 50% -80px,rgba(139,61,255,.45),transparent 70%),
+      radial-gradient(500px 500px at 110% 60%,rgba(91,31,209,.18),transparent 70%),
+      radial-gradient(500px 500px at -10% 90%,rgba(139,61,255,.12),transparent 70%),
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/36px 36px,
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/36px 36px}
+  .wrap{max-width:620px;margin:0 auto;padding:30px 16px 40px}
+
+  /* cabecera */
+  header{text-align:center}
+  .logo{width:132px;height:132px;border-radius:30px;display:block;margin:0 auto;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(195,155,255,.25),0 12px 50px rgba(139,61,255,.5)}
+  h1{font-size:clamp(25px,6.6vw,34px);font-weight:850;line-height:1.15;margin-top:22px;letter-spacing:-.3px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#a66bff,#e0c8ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:16px;line-height:1.5;margin:10px auto 0;max-width:420px}
+
+  /* botones de sistema, se quedan fijos arriba al bajar */
+  .platnav{position:sticky;top:10px;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    margin:26px 0 8px;padding:6px;border-radius:20px;background:rgba(18,11,34,.85);
+    border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .pn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 4px;border-radius:14px;
+    color:var(--text);text-decoration:none;font-weight:750;font-size:15px;transition:background .15s}
+  .pn:hover,.pn:active{background:rgba(139,61,255,.22)}
+  .pn svg{width:22px;height:22px;flex-shrink:0}
+  .and svg{fill:var(--and)} .ios svg{fill:var(--ios)} .win svg{fill:var(--win)}
+
+  /* secciones */
+  section{margin-top:30px;scroll-margin-top:90px}
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--muted);
+    text-transform:uppercase;letter-spacing:2px;margin:0 4px 12px}
+  .sec-title svg{width:18px;height:18px}
+  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .count{color:var(--accent2)}
+
+  /* tarjetas */
+  .app{display:flex;gap:16px;align-items:center;padding:14px;border-radius:24px;margin-bottom:12px;
+    background:var(--card);border:1px solid var(--line);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:transform .2s,border-color .2s,box-shadow .2s}
+  .app:hover{transform:translateY(-2px);border-color:rgba(160,120,255,.4);box-shadow:0 14px 40px rgba(139,61,255,.18)}
+  .ico{width:104px;height:104px;flex-shrink:0;border-radius:24px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.45);background:#111}
+  .ico img{width:100%;height:100%;object-fit:cover;display:block}
+  .ico .tile{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 35%,#3a2370,#120a24 75%)}
+  .ico .tile svg{width:48%;fill:#fff}
+  .info{flex:1;min-width:0}
+  .app h2{font-size:22px;font-weight:850;letter-spacing:.3px;line-height:1.1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:4px 8px;border-radius:999px;
+    background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.06)}
+  .tag.v{color:var(--accent2);background:rgba(139,61,255,.14);border-color:rgba(139,61,255,.25)}
+  .btn{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;
+    font-weight:750;font-size:15.5px;padding:11px 12px;border-radius:14px;
+    background:linear-gradient(135deg,#9a52ff,#6424e0);
+    box-shadow:0 6px 18px rgba(139,61,255,.4),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.12)} .btn:active{transform:scale(.98)}
+  .btn svg{width:18px;height:18px;fill:#fff}
+
+  .help{margin-top:28px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.03);
+    border:1px dashed var(--line);color:var(--muted);font-size:14px;line-height:1.55}
+  .help b{color:var(--text)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 0}
+  @media (max-width:360px){ .ico{width:84px;height:84px;border-radius:20px} .app h2{font-size:19px} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img class="logo" src="logo.jpg" alt="TXB Digital"></header>
-
-  <p class="intro"><strong>El reproductor multimedia para el mejor contenido streaming.</strong><br>
-  Descarga la aplicación para instalarla directamente en tu dispositivo.</p>
+  <header>
+    <img class="logo" src="logo.jpg" alt="TXB Digital">
+    <h1>El reproductor multimedia para el <em>mejor contenido streaming</em></h1>
+    <p class="sub">Elige tu dispositivo y descarga la aplicación para instalarla directamente.</p>
+  </header>
 
   <nav class="platnav">
-    <a href="#android" class="pn and"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Android</span></a>
-    <a href="#apple" class="pn ios"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.230-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.760-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg><span>Apple</span></a>
-    <a href="#windows" class="pn win"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg><span>Windows</span></a>
+    <a href="#android" class="pn and"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Android</a>
+    <a href="#apple" class="pn ios"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.960.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.770.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>Apple</a>
+    <a href="#windows" class="pn win"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg>Windows</a>
   </nav>
 
-  <section class="plat-sec" id="android">
-    <h3 class="sec-title and"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Android</span></h3>
-  <article class="app">
-    <div class="pic"><img src="icono-ibo.jpg" alt="TXB Digital IBO"></div>
-    <div class="info">
-      <h2>IBO</h2>
-      <div class="plat">ANDROID</div>
-      <div class="meta">v4.3 · 27 MB</div>
-      <div class="spacer"></div>
-      <a class="btn" href="descargas/TXB-Digital-Ibo.apk" download>Descargar</a>
-    </div>
-  </article>
-  <article class="app">
-    <div class="pic"><img src="icono-youtivi.jpg" alt="TXB Digital YOUTIVI"></div>
-    <div class="info">
-      <h2>YOUTIVI</h2>
-      <div class="plat">ANDROID</div>
-      <div class="meta">v1.20 · 57 MB</div>
-      <div class="spacer"></div>
-      <a class="btn" href="descargas/TXB-Digital-Youtivi.apk" download>Descargar</a>
-    </div>
-  </article>
-  <article class="app">
-    <div class="pic"><img src="icono-kds.jpg" alt="KDS Player"></div>
-    <div class="info">
-      <h2>KDS PLAYER</h2>
-      <div class="plat">ANDROID</div>
-      <div class="meta">v1.2.48 · 96 MB</div>
-      <div class="spacer"></div>
-      <a class="btn" href="descargas/KDS-Player.apk" download>Descargar</a>
-    </div>
-  </article>
+  <section id="android">
+    <h3 class="sec-title and"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.920a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Android <span class="count">· 3 apps</span></h3>
+
+    <article class="app">
+      <div class="ico"><img src="icono-ibo.jpg" alt="IBO"></div>
+      <div class="info">
+        <h2>IBO</h2>
+        <div class="tags"><span class="tag v">v4.3</span><span class="tag">APK · 27 MB</span></div>
+        <a class="btn" href="descargas/TXB-Digital-Ibo.apk" download><svg viewBox="0 0 24 24"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 18h16v2H4z"/></svg>Descargar</a>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="ico"><img src="icono-youtivi.jpg" alt="YOUTIVI"></div>
+      <div class="info">
+        <h2>YOUTIVI</h2>
+        <div class="tags"><span class="tag v">v1.20</span><span class="tag">APK · 57 MB</span></div>
+        <a class="btn" href="descargas/TXB-Digital-Youtivi.apk" download><svg viewBox="0 0 24 24"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 18h16v2H4z"/></svg>Descargar</a>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="ico"><img src="icono-kds.jpg" alt="KDS Player"></div>
+      <div class="info">
+        <h2>KDS PLAYER</h2>
+        <div class="tags"><span class="tag v">v1.2.48</span><span class="tag">APK · 96 MB</span></div>
+        <a class="btn" href="descargas/KDS-Player.apk" download><svg viewBox="0 0 24 24"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 18h16v2H4z"/></svg>Descargar</a>
+      </div>
+    </article>
   </section>
 
-  <section class="plat-sec" id="apple">
-    <h3 class="sec-title ios"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.230-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.760-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg><span>Apple</span></h3>
-  <article class="app">
-    <div class="pic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/99/a3/7f99a3bb-7a94-abfe-2e4a-0bcde3e7653f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="VAR Player" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tile" style="display:none"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.230-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.760-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg><span>App Store</span></div></div>
-    <div class="info">
-      <h2>VAR PLAYER</h2>
-      <div class="plat">iOS · iPHONE / iPAD / APPLE TV</div>
-      <div class="meta">v2.1.2 · App Store</div>
-      <div class="spacer"></div>
-      <a class="btn" href="https://apps.apple.com/es/app/var-player-unlock-your-world/id6477530321" target="_blank" rel="noopener">Descargar</a>
-    </div>
-  </article>
+  <section id="apple">
+    <h3 class="sec-title ios"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>Apple <span class="count">· iPhone, iPad y Apple TV</span></h3>
+
+    <article class="app">
+      <div class="ico">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/99/a3/7f99a3bb-7a94-abfe-2e4a-0bcde3e7653f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="VAR Player" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="tile"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg></div>
+      </div>
+      <div class="info">
+        <h2>VAR PLAYER</h2>
+        <div class="tags"><span class="tag v">v2.1.2</span><span class="tag">App Store</span></div>
+        <a class="btn" href="https://apps.apple.com/es/app/var-player-unlock-your-world/id6477530321" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>App Store</a>
+      </div>
+    </article>
   </section>
 
-  <section class="plat-sec" id="windows">
-    <h3 class="sec-title win"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg><span>Windows</span></h3>
-  <article class="app">
-    <div class="pic"><img src="icono-kds-windows.jpg" alt="KDS Player para Windows"></div>
-    <div class="info">
-      <h2>KDS PLAYER</h2>
-      <div class="plat">WINDOWS</div>
-      <div class="meta">Microsoft Store</div>
-      <div class="spacer"></div>
-      <a class="btn" href="https://apps.microsoft.com/detail/9nl9p89p2d9h?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener">Descargar</a>
-    </div>
-  </article>
+  <section id="windows">
+    <h3 class="sec-title win"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg>Windows <span class="count">· PC</span></h3>
+
+    <article class="app">
+      <div class="ico"><img src="icono-kds-windows.jpg" alt="KDS Player para Windows"></div>
+      <div class="info">
+        <h2>KDS PLAYER</h2>
+        <div class="tags"><span class="tag v">Windows</span><span class="tag">Microsoft Store</span></div>
+        <a class="btn" href="https://apps.microsoft.com/detail/9nl9p89p2d9h?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z"/></svg>Microsoft Store</a>
+      </div>
+    </article>
   </section>
+
+  <div class="help">
+    <b>¿No se instala en Android?</b> Al abrir el APK, el móvil puede pedirte permiso para
+    «instalar apps de origen desconocido». Acéptalo para el navegador o la app de archivos y vuelve a abrirlo.
+  </div>
 
   <footer>© 2026 TXB Digital</footer>
 </div>
