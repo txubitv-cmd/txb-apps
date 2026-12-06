@@ -125,11 +125,33 @@
     color:var(--muted);font-size:14px;line-height:1.5;text-align:center}
   .ios-tip b{color:var(--text)}
   footer{order:10;text-align:center;color:var(--muted);font-size:13px;padding:24px 0 0}
+  /* ===== NAVIDAD (quitar este bloque y los elementos marcados "navidad" para volver al diseño normal) ===== */
+  header.navidad{position:relative;margin:-30px -16px 0;padding:0;overflow:hidden;
+    background:#07040e url(navidad-fondo-movil.jpg) center/cover no-repeat;height:62vw;max-height:390px;
+    display:flex;align-items:center;justify-content:center}
+  @media (min-width:700px){header.navidad{background-image:url(navidad-fondo.jpg);border-radius:0 0 28px 28px}}
+  header.navidad::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;
+    background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  header.navidad .hero{width:70%;max-width:360px;margin:-6% auto 0}
+  header.navidad .ring{display:none}
+  header.navidad .halo{opacity:.7}
+  .feliz{order:1;text-align:center;margin:10px 0 0;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    background:linear-gradient(90deg,#ffd27a,#fff3d6,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 18px rgba(255,200,110,.25)}
+  /* nieve por toda la página */
+  .nieve{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50;overflow:hidden}
+  .nieve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;
+    box-shadow:0 0 6px rgba(255,255,255,.7);animation:caer linear infinite}
+  @keyframes caer{0%{transform:translate(0,-12px)}100%{transform:translate(30px,105vh)}}
+  .mine{background:linear-gradient(135deg,#e0394f,#a3123a)}
+  @media (prefers-reduced-motion:reduce){.nieve{display:none}}
+  /* ===== FIN NAVIDAD ===== */
 </style>
 </head>
 <body>
+<div class="nieve" aria-hidden="true"><i style="left:32.4%;width:3px;height:3px;animation-duration:10.6s;animation-delay:-0.8s;opacity:0.81"></i><i style="left:9.4%;width:5px;height:5px;animation-duration:7.5s;animation-delay:-8.1s;opacity:0.42"></i><i style="left:43.4%;width:3px;height:3px;animation-duration:9.2s;animation-delay:-8.8s;opacity:0.43"></i><i style="left:56.5%;width:3px;height:3px;animation-duration:12.7s;animation-delay:-9.3s;opacity:0.43"></i><i style="left:58.6%;width:3px;height:3px;animation-duration:15.8s;animation-delay:-0.7s;opacity:0.83"></i><i style="left:29.0%;width:3px;height:3px;animation-duration:11.9s;animation-delay:-9.1s;opacity:0.68"></i><i style="left:68.2%;width:3px;height:3px;animation-duration:12.2s;animation-delay:-10.2s;opacity:0.59"></i><i style="left:54.8%;width:3px;height:3px;animation-duration:12.1s;animation-delay:-9.9s;opacity:0.65"></i><i style="left:53.2%;width:4px;height:4px;animation-duration:11.2s;animation-delay:-14.8s;opacity:0.58"></i><i style="left:24.8%;width:3px;height:3px;animation-duration:13.3s;animation-delay:-3.9s;opacity:0.69"></i><i style="left:52.5%;width:4px;height:4px;animation-duration:13.6s;animation-delay:-4.6s;opacity:0.89"></i><i style="left:11.8%;width:4px;height:4px;animation-duration:8.5s;animation-delay:-5.5s;opacity:0.87"></i><i style="left:42.2%;width:6px;height:6px;animation-duration:7.7s;animation-delay:-8.9s;opacity:0.79"></i><i style="left:81.8%;width:4px;height:4px;animation-duration:13.3s;animation-delay:-9.5s;opacity:0.69"></i><i style="left:45.6%;width:3px;height:3px;animation-duration:15.5s;animation-delay:-7.6s;opacity:0.73"></i><i style="left:6.1%;width:6px;height:6px;animation-duration:9.8s;animation-delay:-9.2s;opacity:0.74"></i><i style="left:44.6%;width:6px;height:6px;animation-duration:10.5s;animation-delay:-10.7s;opacity:0.41"></i><i style="left:46.2%;width:3px;height:3px;animation-duration:12.5s;animation-delay:-7.9s;opacity:0.51"></i><i style="left:28.7%;width:6px;height:6px;animation-duration:9.2s;animation-delay:-6.3s;opacity:0.84"></i><i style="left:8.1%;width:4px;height:4px;animation-duration:10.6s;animation-delay:-4.4s;opacity:0.47"></i><i style="left:43.1%;width:5px;height:5px;animation-duration:9.5s;animation-delay:-6.6s;opacity:0.58"></i><i style="left:88.4%;width:3px;height:3px;animation-duration:8.4s;animation-delay:-2.8s;opacity:0.52"></i><i style="left:23.3%;width:4px;height:4px;animation-duration:14.5s;animation-delay:-2.9s;opacity:0.54"></i><i style="left:14.6%;width:5px;height:5px;animation-duration:10.3s;animation-delay:-9.1s;opacity:0.88"></i><i style="left:69.0%;width:5px;height:5px;animation-duration:15.6s;animation-delay:-10.5s;opacity:0.77"></i><i style="left:45.7%;width:6px;height:6px;animation-duration:14.2s;animation-delay:-6.3s;opacity:0.60"></i><i style="left:10.4%;width:6px;height:6px;animation-duration:10.6s;animation-delay:-3.0s;opacity:0.89"></i><i style="left:44.1%;width:3px;height:3px;animation-duration:10.1s;animation-delay:-0.8s;opacity:0.40"></i><i style="left:15.1%;width:3px;height:3px;animation-duration:15.5s;animation-delay:-9.8s;opacity:0.44"></i><i style="left:20.8%;width:4px;height:4px;animation-duration:8.3s;animation-delay:-4.0s;opacity:0.57"></i><i style="left:36.4%;width:3px;height:3px;animation-duration:8.0s;animation-delay:-7.8s;opacity:0.89"></i><i style="left:48.0%;width:4px;height:4px;animation-duration:7.8s;animation-delay:-1.6s;opacity:0.57"></i><i style="left:26.5%;width:6px;height:6px;animation-duration:8.5s;animation-delay:-0.4s;opacity:0.88"></i><i style="left:52.8%;width:3px;height:3px;animation-duration:13.2s;animation-delay:-14.6s;opacity:0.78"></i><i style="left:29.8%;width:6px;height:6px;animation-duration:14.8s;animation-delay:-11.1s;opacity:0.53"></i><i style="left:36.7%;width:3px;height:3px;animation-duration:10.2s;animation-delay:-3.6s;opacity:0.67"></i><i style="left:50.3%;width:6px;height:6px;animation-duration:9.0s;animation-delay:-13.0s;opacity:0.89"></i><i style="left:85.3%;width:3px;height:3px;animation-duration:14.4s;animation-delay:-11.8s;opacity:0.51"></i><i style="left:51.8%;width:4px;height:4px;animation-duration:13.6s;animation-delay:-15.8s;opacity:0.80"></i><i style="left:47.2%;width:3px;height:3px;animation-duration:13.2s;animation-delay:-15.3s;opacity:0.62"></i></div><!-- navidad -->
 <div class="wrap">
-  <header>
+  <header class="navidad">
     <div class="hero">
       <div class="halo"></div>
       <div class="ring"></div>
@@ -140,6 +162,7 @@
     </div>
     <h1 class="sr">TXB Digital · Apps para Android, Apple y Windows</h1>
   </header>
+  <p class="feliz">✦ Feliz Navidad · Eguberri on ✦</p><!-- navidad -->
 
   <nav class="platnav">
     <a href="#android" class="pn and" data-os="android"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Android</a>
