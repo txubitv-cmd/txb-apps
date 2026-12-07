@@ -203,6 +203,12 @@
         <div class="tag">iPhone · iPad · TV</div>
         <a class="btn" href="https://apps.apple.com/es/app/var-player-unlock-your-world/id6477530321" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.960.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.770.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>App Store</a>
       </article>
+      <article class="app">
+        <div class="ico"><img src="icono-kds-windows.jpg" alt="KDS Player para Mac"></div>
+        <h2>KDS PLAYER</h2>
+        <div class="tag">Solo Mac (chip M)</div>
+        <a class="btn" href="https://github.com/txubitv-cmd/txb-apps/releases/latest/download/KDS-Player-Mac.dmg"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v10H4V5zm2 0v8h12V5H6zM1 17h22v1a2 2 0 01-2 2H3a2 2 0 01-2-2v-1z"/></svg>Descargar</a>
+      </article>
     </div>
   </section>
 
@@ -235,6 +241,7 @@
     if(/android/i.test(ua)) os="android";
     else if(/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)) os="apple";
     else if(/windows/i.test(ua)) os="windows";
+    else if(/macintosh|mac os x/i.test(ua)) os="apple";
     if(!os) return;
     var sec=document.querySelector('section[data-os="'+os+'"]');
     var btn=document.querySelector('.pn[data-os="'+os+'"]');
